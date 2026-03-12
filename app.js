@@ -26,14 +26,19 @@ app.use('/roles', require('./routes/roles'));
 app.use('/api/v1/products', require('./routes/products'))
 app.use('/api/v1/categories', require('./routes/categories'))
 
-mongoose.connect(process.env.MONGO_URL);
+mongoose.connect(process.env.MONGO_URL)
+  .catch(err => console.log(err));
 
 mongoose.connection.on('connected', function () {
   console.log("connected");
 });
 
 mongoose.connection.on('disconnecting', function () {
-  console.log("disconnected");
+  console.log("disconnecting");
+});
+
+mongoose.connection.on('error', function (err) {
+  console.log("database error", err);
 });
 
 app.use(function (req, res, next) {
