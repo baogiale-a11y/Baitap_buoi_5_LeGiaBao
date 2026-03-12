@@ -16,7 +16,7 @@ let productSchema = mongoose.Schema({
     },
     description: {
         type: String,
-        default: true,
+        default: "",
         maxLength: 999
     },
     category: {
@@ -35,4 +35,4 @@ let productSchema = mongoose.Schema({
         default: false
     }
 })
-module.exports = new mongoose.model('product', productSchema)
+module.exports = mongoose.model('product', productSchema);
